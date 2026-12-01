@@ -28,10 +28,6 @@ GDAL_IMAGE = (
     "ghcr.io/csi-foxbyte/regensburg-gdal:3.13.2-build-42047047116-1"
     "@sha256:3ede10ffb03a8a6dcdbfdf4facb24699f9efc453f1204f743372470b1b53b552"
 )
-CTB_IMAGE = (
-    "ghcr.io/tum-gis/ctb-quantized-mesh"
-    "@sha256:31053c0cee60fe2f6651812786b2861e1dda03b25a88f2fa6325a4a9e266ad98"
-)
 DOCKER_HOST = os.getenv("DOCKER_HOST", "unix://var/run/docker.sock")
 BUNDLE_DIR = Path(__file__).resolve().parents[1]
 DGM1_META4_PATH = os.getenv("DGM1_META4_PATH", str(BUNDLE_DIR / "dgm1.meta4"))
@@ -51,7 +47,7 @@ DGM1_REFERENCE_METALINKS = (
     else tuple(url.strip() for url in _reference_metalinks.split(",") if url.strip())
 )
 DGM1_DOWNLOAD_WORKERS = int(os.getenv("DGM1_DOWNLOAD_WORKERS", "4"))
-DGM1_CTB_THREADS = int(os.getenv("DGM1_CTB_THREADS", "4"))
+DGM1_TERRAIN_WORKERS = int(os.getenv("DGM1_TERRAIN_WORKERS", os.getenv("DGM1_CTB_THREADS", "4")))
 DGM1_UPLOAD_WORKERS = int(os.getenv("DGM1_UPLOAD_WORKERS", "8"))
 # Concurrent S3 transfers when staging and promoting digital twin outputs.
 PUBLISH_WORKERS = int(os.getenv("PUBLISH_WORKERS", "8"))

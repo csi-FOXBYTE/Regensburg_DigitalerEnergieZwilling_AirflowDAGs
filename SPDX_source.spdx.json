@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs source",
-  "documentNamespace": "https://spdx.org/spdxdocs/Regensburg_DigitalerEnergieZwilling_AirflowDAGs-e7065a6f503d12b9c275f5cb6cfe7e3792776bba9f346e17de88cdd1450ade3e",
+  "documentNamespace": "https://spdx.org/spdxdocs/Regensburg_DigitalerEnergieZwilling_AirflowDAGs-c52a4924d4b2834bb3f0a045cb31f90edba40222cb20eb9fe4d27025d361a517",
   "creationInfo": {
-    "created": "2026-10-27T06:50:39Z",
+    "created": "2026-12-01T09:43:11Z",
     "creators": [
       "Tool: generate-source-spdx.py"
     ]
@@ -21,7 +21,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "83949d8cc212ac854f5992ddc7ca541fed623d37",
+        "packageVerificationCodeValue": "0e47658e6e108798027076e4c488d9dd39b91cbd",
         "packageVerificationCodeExcludedFiles": [
           "./SPDX_source.spdx.json"
         ]
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "9fe364e11033413b5350945a6645748ea717ab53"
+          "checksumValue": "6fb9d0591dff6b454194564b7918d2994d7a20ba"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -82,12 +82,42 @@
       "copyrightText": "NOASSERTION"
     },
     {
+      "SPDXID": "SPDXRef-File-b803fcb7f17ed9235f1e5cb1",
+      "fileName": "./.github/workflows/ci.yml",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "aee96f2f39c1d6890dd261289916c9b218ee2ee1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-58e56b59a610bc3c16cfebc8",
+      "fileName": "./.github/workflows/gdal-image.yml",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8a228050efea2472eba6e92a10ab54996dc64834"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
       "SPDXID": "SPDXRef-File-848eb2758cad1564a648c59f",
       "fileName": "./.github/workflows/publish-dags.yml",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "895642afed609193983dc8305c97402bec0cd6fd"
+          "checksumValue": "67bc098b4291a6e30339b80af83eef25438d068f"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -102,7 +132,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "b602717f7e87c59cffe903a4d60b634429a1befd"
+          "checksumValue": "ebbee8052315449e6c2e2b54e14674dbb39b591d"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -192,7 +222,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "cc44c0b42b04945a68fd3b684bdd545d776fa0f4"
+          "checksumValue": "ab0964a034513db015019e6042cb3d1aa6719a8a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -207,7 +237,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "bf1637ccd3c927fd953c2c283b71c82a5ac0228d"
+          "checksumValue": "2b7362a9c6283e012ec2b9677ecf57565f253202"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -222,7 +252,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "592359627c2163a6a6eebef6fa3683b4970d1334"
+          "checksumValue": "b6cc31566950bcc26e26c63f83516f18a326b959"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -252,7 +282,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ebc87123d6b8dffad131c8c510fc89171533bfb5"
+          "checksumValue": "799a2be859e46f15d7529e72e354bc1f07b3d510"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -297,7 +327,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "16df1078c3975736b358d409ab806f88898e93d4"
+          "checksumValue": "57b37b1f379c4cc120ab5d360151635ca3fd871a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -327,7 +357,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "7d9909bee7ddc7e1ee389510921220f3e5b9d228"
+          "checksumValue": "f82627671479496e7081ae7c2d2d35cfb8ad1756"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -372,7 +402,22 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "356886536a4b1d3518cc93c8b7d59e76827b3675"
+          "checksumValue": "f2042fc3e0d80af03f5df64c23e8572027137f09"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-d60b645f34ca8c0c767b12e0",
+      "fileName": "./dags/pipeline/publication.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d18a9f4a59829d39ec0ab258c21047dc0b79deff"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -477,7 +522,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a078ada61b212d7f56d2a9b3414cde611780b854"
+          "checksumValue": "b3eca035a686c526858eafd51177d34a7387e173"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -492,7 +537,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "66d46166cff2497664ee115903ea486a433a2298"
+          "checksumValue": "50230dfa185ea9b6c0e8050bd1e8fedc1fc54903"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -522,7 +567,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "db954deeff7552a73668dbd779e38cda21f83bb3"
+          "checksumValue": "348add95bb6665b0757316e9a11f9978e96cbf59"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -552,7 +597,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "3c7dcee45e2b5edd053ac1e5a6a08dabb1d8f434"
+          "checksumValue": "15a4e1ca437a041670e74f9f93f119265449f7f3"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -567,7 +612,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "57f29c1f05975853e3094fe0451eba034cc2d5c2"
+          "checksumValue": "aa6e1ca15c406a0a4e876a96f3106f43af9aaaed"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -582,7 +627,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "b12b47f8d4a4c42feabf9bf9a125f029e08a3ef9"
+          "checksumValue": "b0a6d9c2094a0ab06cf3cd81fa7b66729cfe2db6"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -597,7 +642,22 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "70b3a700b42fc6fec0bdd0391d9a43aa6197fa3d"
+          "checksumValue": "e42a209935268ade666c894d6ee8ef975bb2f2fa"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-3a4fa490482d3f1ff50e5ded",
+      "fileName": "./dags/pipeline/terrain_mesh.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "81c8ef6c2dfb22ec04c0f97e1fdb59ffa8afa421"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -612,7 +672,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "263f827de285116f26760b2809f08b11574ac783"
+          "checksumValue": "1860e46511741c4144bf1941bdf1ab963f8909b8"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -627,7 +687,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "3416760806023f964f3dfb277516340fc42b4c29"
+          "checksumValue": "4bd6ca3b2c818e021e2a83a684427354272f40d2"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -642,7 +702,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "406158554f9e63efe71451796bbd48ca38ca9739"
+          "checksumValue": "2626976bb0f12bf5732112bee066df841707c196"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -657,7 +717,22 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "3a96cceb3378ece438227540e9f656fd1fa4a181"
+          "checksumValue": "4095b0c8ed2a9777c552a7668c2c5690852276be"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-a352383e1172ed2d97a504e2",
+      "fileName": "./images/gdal/Dockerfile",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "4da0ccdcb8a5152db845b16acc2dd905cae5aba3"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -702,7 +777,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "58101d6d2a68fd7abccc9d121f9b78545aa22a07"
+          "checksumValue": "4b91f4b3c4351b844790a5950e77459d671cfd6b"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -717,7 +792,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "b9c5a6bc68a85e2cedf3f4d67102694be38a9f40"
+          "checksumValue": "a195f736e143d873b4e78746dc28a3fe9922db3d"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -732,7 +807,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "3dad7d1a546dbd8818cac3c33e0325e4a5c29661"
+          "checksumValue": "5b2d4e7e4d55fb2f090e759c7d60e1fb0290684e"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -747,7 +822,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "4e613145bcb50a789a361f7e4d58170072adb4e4"
+          "checksumValue": "25e77a930c92c5e9a67a3e7d0470b7a59c60fc22"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -772,12 +847,27 @@
       "copyrightText": "NOASSERTION"
     },
     {
+      "SPDXID": "SPDXRef-File-0c2b7820dc1fe801f2faf8c8",
+      "fileName": "./s3-gui/tests/test_app_security.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "81b8158f0d62b15256d82943d4be8a035954233e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
       "SPDXID": "SPDXRef-File-253cd3aafff8a82e724d0330",
       "fileName": "./s3-gui/tests/test_bucket_exports.py",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "52b37c9fb6965cad0ab0ef935b955ad1ea6471f6"
+          "checksumValue": "72d6b5be161f0cafe85f0971ddf1da26eb0df14f"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -792,7 +882,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0f39f18b4629b9f430e32a6605a177e890e7b5e3"
+          "checksumValue": "cf08eb488bc8cfc36ca4388e52085e44f8b78c1a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -823,6 +913,21 @@
         {
           "algorithm": "SHA1",
           "checksumValue": "fa5e1f4549242366e0913044a2139a92da668165"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-4a7f1f282a8719fcef14a7f9",
+      "fileName": "./scripts/pin_gdal_image.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9003bcb0446cece2baddbd9fe2c1e2daa68d2965"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -892,6 +997,21 @@
       "copyrightText": "NOASSERTION"
     },
     {
+      "SPDXID": "SPDXRef-File-bab09e7ee0e528120d2dd5a7",
+      "fileName": "./tests/s3_fake.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8b913f3721ee58ff29ddfc809dc6077f780c9b0b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
       "SPDXID": "SPDXRef-File-a3c8b6e5b38105f3dba286c6",
       "fileName": "./tests/test_artifact_cleanup.py",
       "checksums": [
@@ -907,12 +1027,87 @@
       "copyrightText": "NOASSERTION"
     },
     {
+      "SPDXID": "SPDXRef-File-7cc4a5c770d97b5db321b7b0",
+      "fileName": "./tests/test_container_network.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ccb116ff96690df834b1b5a198910ddc63754d86"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-b3cfb9f056f4a3ccaa6d2c5a",
+      "fileName": "./tests/test_dgm1_integrity.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ce8f1c5618ee7b235c19aa5064b651299f51b62e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
       "SPDXID": "SPDXRef-File-58825db4d6666ceea48f04cb",
       "fileName": "./tests/test_enrichment_pipeline.py",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "634713a40455bfe8788e7370e98a7e00d3f683e1"
+          "checksumValue": "587600e37277cee9c594858f248ca54ad623d180"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-eaf5ab7b6cdc5473965de5a9",
+      "fileName": "./tests/test_gdal_image.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f6086bc4d4b6c8798edb54c27fab77da3fdd743e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-b686fbc5393a3b1f7983f60a",
+      "fileName": "./tests/test_publication.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d684b9288da64a00182208e7bfd9300118e95261"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-ab75eb9fd11951b1cb6ef9f5",
+      "fileName": "./tests/test_terrain_mesh.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "4dfb05b92a00f5dab9cac0b821788b30fd513f5d"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -927,7 +1122,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "7771b11cabeaaacc3e32d0cc1a2e009a18808235"
+          "checksumValue": "575c630ad3706d77f3cb2f02cf7d07c965886d8a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -946,6 +1141,16 @@
     {
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-3a4fa490482d3f1ff50e5ded"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-ab75eb9fd11951b1cb6ef9f5"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-2f754321d62f08ba8392b9b1"
     },
     {
@@ -957,6 +1162,16 @@
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-618cd5b83d62060ba3d027e3"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-b803fcb7f17ed9235f1e5cb1"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-58e56b59a610bc3c16cfebc8"
     },
     {
       "spdxElementId": "SPDXRef-SOURCE",
@@ -1061,6 +1276,11 @@
     {
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-d60b645f34ca8c0c767b12e0"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-adcc88456476af4dfc2716d5"
     },
     {
@@ -1156,6 +1376,11 @@
     {
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-a352383e1172ed2d97a504e2"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-408f2ee929058c9e991c5af8"
     },
     {
@@ -1191,6 +1416,11 @@
     {
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0c2b7820dc1fe801f2faf8c8"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-253cd3aafff8a82e724d0330"
     },
     {
@@ -1207,6 +1437,11 @@
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-8950219db3b6ee5b4d9139fd"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-4a7f1f282a8719fcef14a7f9"
     },
     {
       "spdxElementId": "SPDXRef-SOURCE",
@@ -1231,12 +1466,37 @@
     {
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-bab09e7ee0e528120d2dd5a7"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-a3c8b6e5b38105f3dba286c6"
     },
     {
       "spdxElementId": "SPDXRef-SOURCE",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-7cc4a5c770d97b5db321b7b0"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-b3cfb9f056f4a3ccaa6d2c5a"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-File-58825db4d6666ceea48f04cb"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-eaf5ab7b6cdc5473965de5a9"
+    },
+    {
+      "spdxElementId": "SPDXRef-SOURCE",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-b686fbc5393a3b1f7983f60a"
     },
     {
       "spdxElementId": "SPDXRef-SOURCE",

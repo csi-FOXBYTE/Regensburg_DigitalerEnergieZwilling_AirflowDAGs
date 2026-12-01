@@ -1,1 +1,2 @@
+-r dags/requirements.txt
 python-dotenv

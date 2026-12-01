@@ -16,7 +16,6 @@ from s3_fake import FakeS3Client
 
 from pipeline import config, manifest
 from pipeline.tasks import cleanup, terrain_processing, terrain_publish
-from pipeline.tasks.terrain_processing import CTB_COMMAND
 from pipeline.tasks.terrain_sources import EXPECTED_SOURCE_COUNT, parse_metalink
 from pipeline.terrain_validation import (
     ATTRIBUTION,
@@ -41,11 +40,10 @@ class TerrainPipelineTest(unittest.TestCase):
         self.assertEqual(sum(len(item["urls"]) for item in sources), EXPECTED_SOURCE_COUNT)
         self.assertEqual(len({item["urls"][0] for item in sources}), EXPECTED_SOURCE_COUNT)
 
-    def test_images_are_digest_pinned_and_ctb_flags_are_explicit(self):
+    def test_gdal_is_digest_pinned_and_terrain_runs_on_worker(self):
         self.assertRegex(config.GDAL_IMAGE, r"@sha256:[0-9a-f]{64}$")
-        self.assertRegex(config.CTB_IMAGE, r"@sha256:[0-9a-f]{64}$")
-        for option in ("-f Mesh", "-C", "-N", "-s 18", "-e 0", "-l"):
-            self.assertIn(option, CTB_COMMAND)
+        task = terrain_dag.get_task("generate_terrain")
+        self.assertIs(task.python_callable, terrain_processing._generate_terrain_callable)
 
     def test_validation_checks_all_zooms_normals_and_http_loading(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -82,6 +80,11 @@ class TerrainPipelineTest(unittest.TestCase):
                 },
             ):
                 report = validate_tileset(terrain_dir)
+
+                layer["available"][18][0]["endY"] = 1
+                (terrain_dir / "layer.json").write_text(json.dumps(layer), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "18/0/1.terrain"):
+                    validate_tileset(terrain_dir)
 
         self.assertEqual(report["tile_count"], 19)
         self.assertEqual(set(report["representative_tiles"]), {"0", "9", "18"})

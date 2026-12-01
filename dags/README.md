@@ -24,7 +24,8 @@ The project is currently tested with Airflow 3.1.7 and Python 3.12 on Linux.
 Install [requirements.txt](requirements.txt) in the environments that parse
 and execute the DAGs. It declares the Amazon, Docker, and Standard providers,
 plus the Docker SDK imported by the shared operator. Processing tools such as
-GDAL, CTB, and the CityJSON converters run in their own Docker images.
+GDAL and the CityJSON converters run in their own Docker images. Terrain mesh
+generation uses NumPy, pydelatin, and quantized-mesh-encoder in the worker's Python environment.
 
 Install `apache-airflow-providers-git` in the Airflow deployment to use
 `GitDagBundle`, and make the Git executable available there. Fetching a bundle
@@ -87,13 +88,13 @@ in versioned checkouts without depending on the original repository location.
   the workers and on the Docker host. Processing containers use the worker's
   UID and GID.
 - Processing containers (citygml-tools, enrichment, CityJSON to 3D Tiles,
-  GDAL, CTB) run with `network_mode="none"`: they only read and write the
+  GDAL) run with `network_mode="none"`: they only read and write the
   mounted run directory, so a crafted input cannot make them contact S3, the
   internal network, or the internet. Downloads and uploads happen in the
   Airflow worker tasks, not in the processing containers.
 - Keep the workspace outside the Git checkout so bundle refreshes and cleanup
   cannot remove run data. Provide sufficient storage for the DGM1 source TIFFs
-  and generated terrain.
+  the temporary reprojected Float32 grid (four bytes per pixel), and generated terrain.
 - Workers need network access to S3, the HTTPS sources in `dgm1.meta4`, and
   the reference Metalinks in `DGM1_REFERENCE_METALINKS`.
   Output buckets must already exist. Use dedicated output buckets: each run
@@ -184,7 +185,7 @@ These optional values are forwarded to the converter container.
 | `DGM1_META4_PATH` | `dgm1.meta4` in this bundle | Optional override for the source Metalink. Use an absolute path readable by the worker. The current pipeline expects 368 unique source TIFFs. |
 | `DGM1_REFERENCE_METALINKS` | `https://geodaten.bayern.de/odd/a/dgm/dgm1/meta/metalink/09362000.meta4,https://geodaten.bayern.de/odd/a/dgm/dgm1/meta/metalink/09375.meta4,https://geodaten.bayern.de/odd/a/dgm/dgm1/meta/metalink/09273.meta4` | Comma-separated HTTPS Metalinks of the data provider that publish the size and SHA-256 of each DGM1 tile (city and district of Regensburg). Every tile in `DGM1_META4_PATH` must have a reference hash from one of them, or carry a `<hash type="sha-256">` in `DGM1_META4_PATH` itself; downloads that do not match fail the run. Set it to an empty value only when `DGM1_META4_PATH` contains a hash for every tile. |
 | `DGM1_DOWNLOAD_WORKERS` | `4` | Concurrent source downloads. |
-| `DGM1_CTB_THREADS` | `4` | Terrain generation threads. |
+| `DGM1_TERRAIN_WORKERS` | `4` | Python terrain generation threads. Defaults to the former `DGM1_CTB_THREADS` setting if present. |
 | `DGM1_UPLOAD_WORKERS` | `8` | Concurrent terrain uploads and server-side copies during publication. |
 
 Use positive integers for concurrency settings. Leave `DGM1_META4_PATH` unset

@@ -1,5 +1,6 @@
 import functools
 import json
+import math
 import struct
 import threading
 import urllib.request
@@ -24,6 +25,10 @@ def inspect_quantized_mesh(path: Path) -> dict:
         raise ValueError(f"{path} is gzip-compressed")
     if len(data) < 92:
         raise ValueError(f"{path} is too small to contain a quantized-mesh header")
+
+    header = struct.unpack_from("<3d2f7d", data)
+    if not all(map(math.isfinite, header)):
+        raise ValueError(f"{path} has a non-finite terrain header")
 
     offset = 88
     vertex_count = _read_uint32(data, offset, path)
@@ -51,6 +56,8 @@ def inspect_quantized_mesh(path: Path) -> dict:
         offset += 5
         if offset + extension_length > len(data):
             raise ValueError(f"{path} has a truncated extension {extension_id}")
+        if extension_id == 1 and extension_length != 2 * vertex_count:
+            raise ValueError(f"{path} has an invalid oct-encoded vertex-normal length")
         extensions.append(extension_id)
         offset += extension_length
 
@@ -96,6 +103,20 @@ def validate_tileset(terrain_dir: Path) -> dict:
     missing_zooms = sorted(expected_zooms - set(by_zoom))
     if missing_zooms:
         raise ValueError(f"Terrain output is missing zoom levels: {missing_zooms}")
+
+    # Verify both directions before publication: every advertised tile exists
+    # and stale files from an earlier attempt cannot enter the output bucket.
+    remaining = {p.relative_to(terrain_dir) for paths in by_zoom.values() for p in paths}
+    for zoom, rectangles in enumerate(layer["available"]):
+        for rect in rectangles:
+            for x in range(rect["startX"], rect["endX"] + 1):
+                for y in range(rect["startY"], rect["endY"] + 1):
+                    tile = Path(str(zoom), str(x), f"{y}.terrain")
+                    if tile not in remaining:
+                        raise ValueError(f"Missing or multiply advertised terrain tile: {tile}")
+                    remaining.remove(tile)
+    if remaining:
+        raise ValueError(f"Unadvertised terrain tile: {min(remaining)}")
 
     representative_zooms = (0, 9, 18)
     representatives = {}

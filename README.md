@@ -125,9 +125,14 @@ The full-only pipeline:
 3. Uses digest-pinned GDAL 3.13.2 Docker tasks (the repository's own
    [GDAL image](#gdal-image)) to inspect every TIFF, calculate SHA-256 hashes
    (cross-checked against the reference again), and build a VRT mosaic.
-4. Uses digest-pinned CTB 0.4.1 to generate Cesium-friendly Quantized Mesh
-   terrain with oct-encoded vertex normals.
-5. Normalizes gzip-compressed CTB output to raw `.terrain`, if necessary.
+4. Warps the mosaic horizontally into an EPSG:4326 Float32 elevation grid
+   with GDAL's bilinear resampling. The Python worker memory-maps this grid.
+5. Generates both Cesium root tiles and the regional TMS pyramid through zoom
+   18. The worker samples a 65 × 65 grid per tile. At zooms 8–18, pydelatin
+   simplifies the mesh with a 0.25 m vertical error tolerance before the worker
+   restores shared edge samples. Coarser levels retain the regular grid for
+   Earth curvature. Missing samples use zero metres. quantized-mesh-encoder
+   writes raw tiles with oct-encoded vertex normals.
 6. Validates zoom coverage, representative low/middle/high tiles, Quantized
    Mesh structure, normal extensions, and the local HTTP loading contract used
    by `CesiumTerrainProvider.fromUrl(...)`.
@@ -135,10 +140,9 @@ The full-only pipeline:
    the staged set, copies the tiles into place, switches `layer.json` last,
    and then deletes stale objects.
 
-The VRT references the source files and avoids creating another large raster
-mosaic. CTB performs the horizontal transformation from EPSG:25832 to its
-EPSG:4326 geodetic terrain profile. Heights are treated as DHHN2016 and are not
-vertically transformed.
+The VRT references the original EPSG:25832 GeoTIFFs. Allow four bytes per
+reprojected raster pixel in the run workspace for the temporary elevation grid.
+DHHN2016 heights are preserved without a vertical transformation.
 
 Trigger parameters:
 
@@ -156,7 +160,7 @@ Successful runs retain it when `skip_cleanup` is `true`.
 
 Large source lists, hashes, and raster data are stored in the run workspace,
 not XCom. Concurrency can be adjusted with `DGM1_DOWNLOAD_WORKERS`,
-`DGM1_CTB_THREADS`, and `DGM1_UPLOAD_WORKERS`.
+`DGM1_TERRAIN_WORKERS`, and `DGM1_UPLOAD_WORKERS`.
 
 Data attribution embedded in `layer.json`:
 
@@ -166,8 +170,8 @@ Data attribution embedded in `layer.json`:
 > preserved without vertical transformation.
 
 The Bavarian DGM1 source data is provided under CC BY 4.0. The project remains
-licensed under LGPL-3.0-or-later; GDAL and CTB retain their respective upstream
-licenses.
+licensed under LGPL-3.0-or-later; the terrain conversion libraries retain their upstream
+licenses (pydelatin and quantized-mesh-encoder are MIT).
 
 ## GDAL image
 
