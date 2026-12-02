@@ -6,6 +6,8 @@ from airflow.providers.standard.operators.python import PythonOperator
 
 from pipeline import manifest as mf
 from pipeline.config import S3_CONN_ID, get_job_dir
+from pipeline.publication import GZIP_DIR
+from pipeline.tasks.gzip_outputs import make_gzip_outputs_task
 from pipeline.tasks.cleanup import make_cleanup_task
 from pipeline.tasks.preparation import make_preparation_task
 from pipeline.tasks.terrain_processing import (
@@ -31,6 +33,7 @@ DIRS = [
     "dgm1_vrt",
     "terrain",
     "terrain_validation",
+    GZIP_DIR,
 ]
 
 STEP_NAMES = [
@@ -43,6 +46,7 @@ STEP_NAMES = [
     "generate_terrain",
     "normalize_and_prepare_layer",
     "validate_terrain",
+    "gzip_outputs",
     "publish_terrain",
     "cleanup",
     "finalize_manifest",
@@ -90,6 +94,7 @@ with DAG(
     generate_terrain_task = make_generate_terrain_task()
     normalize_and_prepare_layer_task = make_normalize_and_prepare_layer_task()
     validate_terrain_task = make_validate_terrain_task()
+    gzip_outputs_task = make_gzip_outputs_task(["terrain"])
     publish_terrain_task = make_publish_terrain_task(S3_CONN_ID)
     cleanup_task = make_cleanup_task(DIRS, honor_skip_cleanup=True)
     finalize_task = PythonOperator(
@@ -108,6 +113,7 @@ with DAG(
         >> generate_terrain_task
         >> normalize_and_prepare_layer_task
         >> validate_terrain_task
+        >> gzip_outputs_task
         >> publish_terrain_task
         >> cleanup_task
         >> finalize_task

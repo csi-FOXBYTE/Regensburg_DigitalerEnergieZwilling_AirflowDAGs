@@ -26,12 +26,14 @@ import concurrent.futures
 import datetime
 import itertools
 import json
+import mimetypes
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable
 
 
+GZIP_DIR = "gzip_outputs"
 CONTROL_PREFIX = ".det-publication/"
 STAGING_PREFIX = f"{CONTROL_PREFIX}staging/"
 STATUS_KEY = f"{CONTROL_PREFIX}status.json"
@@ -85,12 +87,15 @@ def build_plan(
     include: Callable[[str], bool] | None = None,
     extra_args_for: Callable[[str], dict | None] | None = None,
     label: str = "",
+    gzip_root: Path | None = None,
 ) -> PublicationPlan:
     """Collect the local output files that make up a complete publication.
 
     Object keys are paths relative to each source directory, so the bucket
     layout matches the previous direct uploads. ``include`` filters keys,
     ``extra_args_for`` supplies upload arguments (content type, caching).
+    With ``gzip_root`` upload the corresponding encoded files with their
+    original media types and Content-Encoding: gzip.
     """
     if not job_id or "/" in job_id:
         raise ValueError(f"Invalid job id for staging: {job_id!r}")
@@ -108,6 +113,18 @@ def build_plan(
             if key in objects:
                 raise PublicationError(f"Duplicate output key {key!r} for s3://{bucket}/")
             extra_args = extra_args_for(key) if extra_args_for else None
+            if gzip_root is not None:
+                # The original tree defines the keys. Older encoded files left
+                # in a retried run cannot introduce stale objects.
+                path = gzip_root / directory.name / key
+                if not path.is_file():
+                    raise PublicationError(f"Missing gzip output for {key}: {path}")
+                content_type = mimetypes.guess_type(key)[0] or "application/octet-stream"
+                extra_args = {
+                    "ContentType": content_type,
+                    **(extra_args or {}),
+                    "ContentEncoding": "gzip",
+                }
             objects[key] = PlannedObject(key, str(path), path.stat().st_size, extra_args)
     if not objects:
         raise PublicationError(f"No output files to publish to s3://{bucket}/")
@@ -215,7 +232,10 @@ def promote(client, plan: PublicationPlan, *, workers: int = 8) -> None:
                 MetadataDirective="COPY",
             )
         else:
-            client.copy(source, plan.bucket, item.key)
+            # Multipart copy creates a fresh object and needs the HTTP metadata
+            # explicitly, unlike CopyObject with MetadataDirective="COPY".
+            kwargs = {"ExtraArgs": item.extra_args} if item.extra_args else {}
+            client.copy(source, plan.bucket, item.key, **kwargs)
 
     entry = [plan.objects[key] for key in plan.entry_keys]
     content = [item for key, item in plan.objects.items() if key not in plan.entry_keys]

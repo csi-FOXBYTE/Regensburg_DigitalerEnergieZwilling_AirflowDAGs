@@ -34,6 +34,18 @@
     {
       "name": "docker",
       "metadataSource": "dags/pipeline/operators/job_docker_operator.py"
+    },
+    {
+      "name": "numpy",
+      "metadataSource": "dags/pipeline/terrain_mesh.py"
+    },
+    {
+      "name": "pydelatin",
+      "metadataSource": "dags/pipeline/terrain_mesh.py"
+    },
+    {
+      "name": "quantized-mesh-encoder",
+      "metadataSource": "dags/pipeline/terrain_mesh.py"
     }
   ],
   "additionalComponents": [
@@ -101,24 +113,6 @@
       "relationship": "referenced pipeline runtime software",
       "metadataSource": "dags/pipeline/config.py",
       "notes": "GDAL 3.13.2 terrain-processing image built by this repository (images/gdal): ghcr.io/osgeo/gdal:alpine-small-3.13.2@sha256:9f453a4c7af9862cce78831d7cb587f8e7b98ff4dbbc177d6b6e213e20260e0e with Alpine security updates applied. Packages inside the image are not expanded here; the image carries a BuildKit SBOM attestation.",
-      "licenses": [
-        {
-          "license": {
-            "name": "NOASSERTION"
-          }
-        }
-      ]
-    },
-    {
-      "type": "container",
-      "bom-ref": "oci:ghcr.io/tum-gis/ctb-quantized-mesh@sha256:31053c0cee60fe2f6651812786b2861e1dda03b25a88f2fa6325a4a9e266ad98",
-      "name": "ghcr.io/tum-gis/ctb-quantized-mesh",
-      "version": "sha256:31053c0cee60fe2f6651812786b2861e1dda03b25a88f2fa6325a4a9e266ad98",
-      "scope": "required",
-      "ecosystem": "OCI container",
-      "relationship": "referenced pipeline runtime software",
-      "metadataSource": "dags/pipeline/config.py",
-      "notes": "Quantized Mesh terrain image pinned by digest; packages inside the image are not expanded.",
       "licenses": [
         {
           "license": {

@@ -10,8 +10,7 @@ from airflow.providers.standard.operators.python import PythonOperator
 
 from pipeline import manifest as mf
 from pipeline.config import (
-    CTB_IMAGE,
-    DGM1_CTB_THREADS,
+    DGM1_TERRAIN_WORKERS,
     DOCKER_HOST,
     GDAL_IMAGE,
     get_job_dir,
@@ -34,34 +33,27 @@ gdalbuildvrt \
     /work/dgm1_vrt/dgm1.vrt
 gdalinfo -json /work/dgm1_vrt/dgm1.vrt > /work/dgm1_metadata/vrt.gdalinfo.json.tmp
 mv /work/dgm1_metadata/vrt.gdalinfo.json.tmp /work/dgm1_metadata/vrt.gdalinfo.json
+# ENVI single-band Float32 is contiguous with no header bytes in the .bin.
+# The separate header and GDAL JSON record its extent and resolution.
+gdalwarp -overwrite -of ENVI -ot Float32 -t_srs EPSG:4326 -novshift \
+    -r bilinear -et 0 -dstnodata -9999 \
+    /work/dgm1_vrt/dgm1.vrt /work/dgm1_vrt/elevations.bin
+gdalinfo -json /work/dgm1_vrt/elevations.bin > /work/dgm1_metadata/elevations.gdalinfo.json
 """.strip()
 
 
-CTB_COMMAND = f"""
-set -eu
-mkdir -p /work/terrain
-ctb-tile \
-    -f Mesh \
-    -C \
-    -N \
-    -c {DGM1_CTB_THREADS} \
-    -s 18 \
-    -e 0 \
-    -R \
-    -o /work/terrain \
-    /work/dgm1_vrt/dgm1.vrt
-ctb-tile \
-    -f Mesh \
-    -C \
-    -N \
-    -c {DGM1_CTB_THREADS} \
-    -s 18 \
-    -e 0 \
-    -R \
-    -l \
-    -o /work/terrain \
-    /work/dgm1_vrt/dgm1.vrt
-""".strip()
+def _generate_terrain_callable(run_id, task_id):
+    job_dir = Path(get_job_dir(run_id))
+    mf.update_step(str(job_dir), task_id, "running")
+    try:
+        from pipeline.terrain_mesh import generate_tiles
+
+        available = generate_tiles(job_dir, DGM1_TERRAIN_WORKERS)
+        _write_json(job_dir / "terrain" / "layer.json", {"available": available})
+        mf.update_step(str(job_dir), task_id, "success")
+    except Exception as error:
+        mf.update_step(str(job_dir), task_id, "failed", error=str(error))
+        raise
 
 
 def _normalize_and_prepare_layer_callable(run_id, task_id):
@@ -71,7 +63,7 @@ def _normalize_and_prepare_layer_callable(run_id, task_id):
     try:
         terrain_paths = list(terrain_dir.rglob("*.terrain"))
         if not terrain_paths:
-            raise FileNotFoundError(f"CTB produced no .terrain files in {terrain_dir}")
+            raise FileNotFoundError(f"No generated .terrain files in {terrain_dir}")
         compressed_count = 0
         for path in terrain_paths:
             with path.open("rb") as file:
@@ -89,7 +81,7 @@ def _normalize_and_prepare_layer_callable(run_id, task_id):
 
         layer_path = terrain_dir / "layer.json"
         if not layer_path.is_file():
-            raise FileNotFoundError(f"CTB did not generate {layer_path}")
+            raise FileNotFoundError(f"Missing generated metadata at {layer_path}")
         with layer_path.open(encoding="utf-8") as file:
             layer = json.load(file)
         with (job_dir / "dgm1_metadata" / "source_validation.json").open(
@@ -102,7 +94,7 @@ def _normalize_and_prepare_layer_callable(run_id, task_id):
         layer.update(
             {
                 "tilejson": "2.1.0",
-                "version": source_digest[:16],
+                "version": f"mesh1-{source_digest[:16]}",
                 "format": "quantized-mesh-1.0",
                 "scheme": "tms",
                 "extensions": ["octvertexnormals"],
@@ -170,15 +162,10 @@ def make_build_vrt_task() -> BaseOperator:
 
 
 def make_generate_terrain_task() -> BaseOperator:
-    return JobDockerOperator(
+    return PythonOperator(
         task_id="generate_terrain",
-        image=CTB_IMAGE,
-        api_version="auto",
-        auto_remove="success",
-        mount_tmp_dir=False,
-        user=f"{os.getuid()}:{os.getgid()}",
-        docker_url=DOCKER_HOST,
-        command=["bash", "-ec", CTB_COMMAND],
+        python_callable=_generate_terrain_callable,
+        op_kwargs={"task_id": "generate_terrain"},
     )
 
 

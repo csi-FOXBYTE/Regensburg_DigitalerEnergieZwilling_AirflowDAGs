@@ -24,9 +24,10 @@ class EnrichmentPipelineTest(unittest.TestCase):
         publish_task = digital_twin_dag.get_task("publish_outputs")
 
         self.assertEqual(
-            publish_task.upstream_task_ids,
+            digital_twin_dag.get_task("gzip_outputs").upstream_task_ids,
             {"generate_tiles", "convert_cityjson_to_citygml"},
         )
+        self.assertEqual(publish_task.upstream_task_ids, {"gzip_outputs"})
         self.assertEqual(publish_task.downstream_task_ids, {"cleanup"})
         outputs = publish_task.op_kwargs["outputs"]
         self.assertEqual(

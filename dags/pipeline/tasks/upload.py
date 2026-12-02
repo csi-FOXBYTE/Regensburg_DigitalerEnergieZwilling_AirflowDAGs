@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 from airflow.providers.standard.operators.python import PythonOperator
 
@@ -44,10 +44,11 @@ def _publish_outputs_callable(
             publication.build_plan(
                 params[output["bucket_param"]],
                 job_id,
-                [os.path.join(job_dir, d) for d in output["directories"]],
+                [Path(job_dir) / d for d in output["directories"]],
                 required_keys=output.get("required_keys", ()),
                 entry_keys=output.get("entry_keys", ()),
                 label=output["bucket_param"],
+                gzip_root=Path(job_dir) / publication.GZIP_DIR,
             )
             for output in outputs
         ]

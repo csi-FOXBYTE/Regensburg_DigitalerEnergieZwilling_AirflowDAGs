@@ -5164,6 +5164,74 @@
       ]
     },
     {
+      "bom-ref": "numpy==2.4.2",
+      "description": "Fundamental package for array computing in Python",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: download",
+          "type": "distribution",
+          "url": "https://pypi.org/project/numpy/#files"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: documentation",
+          "type": "documentation",
+          "url": "https://numpy.org/doc/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: tracker",
+          "type": "issue-tracker",
+          "url": "https://github.com/numpy/numpy/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: source",
+          "type": "other",
+          "url": "https://github.com/numpy/numpy"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: release notes",
+          "type": "other",
+          "url": "https://numpy.org/doc/stable/release"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: homepage",
+          "type": "website",
+          "url": "https://numpy.org"
+        }
+      ],
+      "licenses": [
+        {
+          "acknowledgement": "declared",
+          "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        }
+      ],
+      "name": "numpy",
+      "purl": "pkg:pypi/numpy@2.4.2",
+      "type": "library",
+      "version": "2.4.2",
+      "properties": [
+        {
+          "name": "sbom:repository",
+          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs"
+        },
+        {
+          "name": "sbom:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "sbom:relationship",
+          "value": "direct runtime dependency"
+        },
+        {
+          "name": "sbom:metadata-source",
+          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs/dags/pipeline/terrain_mesh.py"
+        },
+        {
+          "name": "sbom:notes",
+          "value": "Generated from installed distribution metadata by cyclonedx-bom."
+        }
+      ]
+    },
+    {
       "bom-ref": "opentelemetry-api==1.27.0",
       "description": "OpenTelemetry Python API",
       "externalReferences": [
@@ -6276,6 +6344,66 @@
       ]
     },
     {
+      "bom-ref": "pydelatin==0.4.0",
+      "description": "A Python wrapper of hmm for fast terrain mesh generation",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/kylebarron/pydelatin/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/kylebarron/pydelatin/blob/main/CHANGELOG.md"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/kylebarron/pydelatin"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/kylebarron/pydelatin"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pydelatin",
+      "purl": "pkg:pypi/pydelatin@0.4.0",
+      "type": "library",
+      "version": "0.4.0",
+      "properties": [
+        {
+          "name": "sbom:repository",
+          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs"
+        },
+        {
+          "name": "sbom:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "sbom:relationship",
+          "value": "direct runtime dependency"
+        },
+        {
+          "name": "sbom:metadata-source",
+          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs/dags/pipeline/terrain_mesh.py"
+        },
+        {
+          "name": "sbom:notes",
+          "value": "Generated from installed distribution metadata by cyclonedx-bom."
+        }
+      ]
+    },
+    {
       "bom-ref": "pygtrie==2.5.0",
       "description": "A pure Python trie data structure implementation.",
       "externalReferences": [
@@ -6645,6 +6773,51 @@
         {
           "name": "sbom:metadata-source",
           "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs/.airflow-env installed package metadata"
+        },
+        {
+          "name": "sbom:notes",
+          "value": "Generated from installed distribution metadata by cyclonedx-bom."
+        }
+      ]
+    },
+    {
+      "bom-ref": "quantized-mesh-encoder==0.5.0",
+      "description": "A fast Python Quantized Mesh encoder",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://github.com/kylebarron/quantized-mesh-encoder"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "quantized-mesh-encoder",
+      "purl": "pkg:pypi/quantized-mesh-encoder@0.5.0",
+      "type": "library",
+      "version": "0.5.0",
+      "properties": [
+        {
+          "name": "sbom:repository",
+          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs"
+        },
+        {
+          "name": "sbom:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "sbom:relationship",
+          "value": "direct runtime dependency"
+        },
+        {
+          "name": "sbom:metadata-source",
+          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs/dags/pipeline/terrain_mesh.py"
         },
         {
           "name": "sbom:notes",
@@ -9052,9 +9225,9 @@
     },
     {
       "type": "container",
-      "bom-ref": "oci:ghcr.io/csi-foxbyte/citygml-tools-docker:latest",
+      "bom-ref": "oci:ghcr.io/csi-foxbyte/citygml-tools-docker:v2.4.1@sha256:8bd4b6e912d7adcb41f278f8adcb1906795c005024f4873a6512bf32a5562b4e",
       "name": "ghcr.io/csi-foxbyte/citygml-tools-docker",
-      "version": "latest (not digest pinned)",
+      "version": "v2.4.1@sha256:8bd4b6e912d7adcb41f278f8adcb1906795c005024f4873a6512bf32a5562b4e",
       "scope": "required",
       "licenses": [
         {
@@ -9088,9 +9261,9 @@
     },
     {
       "type": "container",
-      "bom-ref": "oci:ghcr.io/csi-foxbyte/regensburg_digitalerenergiezwilling_offlineenrichment:0.9.3@sha256:9fd120989da64f9c8a023212a1dadf95b6899bdd29481f705d90c37a8e0ddeac",
+      "bom-ref": "oci:ghcr.io/csi-foxbyte/regensburg_digitalerenergiezwilling_offlineenrichment:0.9.5@sha256:542d764dd4cf647864a98ad9ccdbd5b6c457db87f58d0f37987d871dedb81e0d",
       "name": "ghcr.io/csi-foxbyte/regensburg_digitalerenergiezwilling_offlineenrichment",
-      "version": "0.9.3@sha256:9fd120989da64f9c8a023212a1dadf95b6899bdd29481f705d90c37a8e0ddeac",
+      "version": "0.9.5@sha256:542d764dd4cf647864a98ad9ccdbd5b6c457db87f58d0f37987d871dedb81e0d",
       "scope": "required",
       "licenses": [
         {
@@ -9124,9 +9297,9 @@
     },
     {
       "type": "container",
-      "bom-ref": "oci:ghcr.io/csi-foxbyte/cityjson-to-3d-tiles:0.0.24@sha256:39ab45799580d32d73ff58bc421df585b77e3b8fd5ec8e9dd8a9cf940b68e038",
+      "bom-ref": "oci:ghcr.io/csi-foxbyte/cityjson-to-3d-tiles:0.0.26@sha256:a2fa31eba5dd54b10e4c28a5be226091b5ed57da933c053623f7929e6fbb16ec",
       "name": "ghcr.io/csi-foxbyte/cityjson-to-3d-tiles",
-      "version": "0.0.24@sha256:39ab45799580d32d73ff58bc421df585b77e3b8fd5ec8e9dd8a9cf940b68e038",
+      "version": "0.0.26@sha256:a2fa31eba5dd54b10e4c28a5be226091b5ed57da933c053623f7929e6fbb16ec",
       "scope": "required",
       "licenses": [
         {
@@ -9154,15 +9327,15 @@
         },
         {
           "name": "sbom:notes",
-          "value": "CityJSON to 3D Tiles image; packages inside the image are not expanded."
+          "value": "CityJSON to 3D Tiles image (CityJSON input only); packages inside the image are not expanded."
         }
       ]
     },
     {
       "type": "container",
-      "bom-ref": "oci:ghcr.io/osgeo/gdal:alpine-small-3.13.2@sha256:9f453a4c7af9862cce78831d7cb587f8e7b98ff4dbbc177d6b6e213e20260e0e",
-      "name": "ghcr.io/osgeo/gdal",
-      "version": "alpine-small-3.13.2@sha256:9f453a4c7af9862cce78831d7cb587f8e7b98ff4dbbc177d6b6e213e20260e0e",
+      "bom-ref": "oci:ghcr.io/csi-foxbyte/regensburg-gdal:3.13.2-build-42047047116-1@sha256:3ede10ffb03a8a6dcdbfdf4facb24699f9efc453f1204f743372470b1b53b552",
+      "name": "ghcr.io/csi-foxbyte/regensburg-gdal",
+      "version": "3.13.2-build-42047047116-1@sha256:3ede10ffb03a8a6dcdbfdf4facb24699f9efc453f1204f743372470b1b53b552",
       "scope": "required",
       "licenses": [
         {
@@ -9190,43 +9363,7 @@
         },
         {
           "name": "sbom:notes",
-          "value": "GDAL terrain-processing image; packages inside the image are not expanded."
-        }
-      ]
-    },
-    {
-      "type": "container",
-      "bom-ref": "oci:ghcr.io/tum-gis/ctb-quantized-mesh:latest@sha256:31053c0cee60fe2f6651812786b2861e1dda03b25a88f2fa6325a4a9e266ad98",
-      "name": "ghcr.io/tum-gis/ctb-quantized-mesh",
-      "version": "latest@sha256:31053c0cee60fe2f6651812786b2861e1dda03b25a88f2fa6325a4a9e266ad98",
-      "scope": "required",
-      "licenses": [
-        {
-          "license": {
-            "name": "NOASSERTION"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "sbom:repository",
-          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs"
-        },
-        {
-          "name": "sbom:ecosystem",
-          "value": "OCI container"
-        },
-        {
-          "name": "sbom:relationship",
-          "value": "referenced pipeline runtime software"
-        },
-        {
-          "name": "sbom:metadata-source",
-          "value": "Regensburg_DigitalerEnergieZwilling_AirflowDAGs/dags/pipeline/config.py"
-        },
-        {
-          "name": "sbom:notes",
-          "value": "Quantized Mesh terrain image pinned by digest; packages inside the image are not expanded."
+          "value": "GDAL 3.13.2 terrain-processing image built by this repository (images/gdal): ghcr.io/osgeo/gdal:alpine-small-3.13.2@sha256:9f453a4c7af9862cce78831d7cb587f8e7b98ff4dbbc177d6b6e213e20260e0e with Alpine security updates applied. Packages inside the image are not expanded here; the image carries a BuildKit SBOM attestation."
         }
       ]
     }
@@ -9240,11 +9377,13 @@
         "apache-airflow-providers-standard==1.11.0",
         "apache-airflow==3.1.7",
         "docker==7.1.0",
-        "oci:ghcr.io/csi-foxbyte/citygml-tools-docker:latest",
-        "oci:ghcr.io/csi-foxbyte/cityjson-to-3d-tiles:0.0.24@sha256:39ab45799580d32d73ff58bc421df585b77e3b8fd5ec8e9dd8a9cf940b68e038",
-        "oci:ghcr.io/csi-foxbyte/regensburg_digitalerenergiezwilling_offlineenrichment:0.9.3@sha256:9fd120989da64f9c8a023212a1dadf95b6899bdd29481f705d90c37a8e0ddeac",
-        "oci:ghcr.io/osgeo/gdal:alpine-small-3.13.2@sha256:9f453a4c7af9862cce78831d7cb587f8e7b98ff4dbbc177d6b6e213e20260e0e",
-        "oci:ghcr.io/tum-gis/ctb-quantized-mesh:latest@sha256:31053c0cee60fe2f6651812786b2861e1dda03b25a88f2fa6325a4a9e266ad98"
+        "numpy==2.4.2",
+        "oci:ghcr.io/csi-foxbyte/citygml-tools-docker:v2.4.1@sha256:8bd4b6e912d7adcb41f278f8adcb1906795c005024f4873a6512bf32a5562b4e",
+        "oci:ghcr.io/csi-foxbyte/cityjson-to-3d-tiles:0.0.26@sha256:a2fa31eba5dd54b10e4c28a5be226091b5ed57da933c053623f7929e6fbb16ec",
+        "oci:ghcr.io/csi-foxbyte/regensburg-gdal:3.13.2-build-42047047116-1@sha256:3ede10ffb03a8a6dcdbfdf4facb24699f9efc453f1204f743372470b1b53b552",
+        "oci:ghcr.io/csi-foxbyte/regensburg_digitalerenergiezwilling_offlineenrichment:0.9.5@sha256:542d764dd4cf647864a98ad9ccdbd5b6c457db87f58d0f37987d871dedb81e0d",
+        "pydelatin==0.4.0",
+        "quantized-mesh-encoder==0.5.0"
       ]
     },
     {
@@ -9747,6 +9886,7 @@
       "dependsOn": [
         "Jinja2==3.1.6",
         "aiohttp==3.13.3",
+        "numpy==2.4.2",
         "requests==2.32.5",
         "urllib3==2.6.3",
         "yarl==1.22.0"
@@ -9927,6 +10067,10 @@
       "dependsOn": []
     },
     {
+      "ref": "numpy==2.4.2",
+      "dependsOn": []
+    },
+    {
       "dependsOn": [
         "Deprecated==1.3.1",
         "importlib_metadata==8.4.0"
@@ -10064,6 +10208,12 @@
       "ref": "pydantic_core==2.41.5"
     },
     {
+      "dependsOn": [
+        "numpy==2.4.2"
+      ],
+      "ref": "pydelatin==0.4.0"
+    },
+    {
       "ref": "pygtrie==2.5.0",
       "dependsOn": []
     },
@@ -10101,10 +10251,18 @@
     },
     {
       "dependsOn": [
+        "attrs==25.4.0",
+        "numpy==2.4.2"
+      ],
+      "ref": "quantized-mesh-encoder==0.5.0"
+    },
+    {
+      "dependsOn": [
         "beautifulsoup4==4.14.3",
         "boto3==1.42.30",
         "botocore==1.42.30",
         "lxml==6.0.2",
+        "numpy==2.4.2",
         "packaging==26.0",
         "pytz==2025.2",
         "requests==2.32.5",
@@ -10378,7 +10536,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-10-26T08:48:25.904989+00:00",
+    "timestamp": "2026-12-01T09:37:30.405019+00:00",
     "tools": {
       "components": [
         {
@@ -10523,7 +10681,7 @@
         },
         {
           "name": "vcs:commit",
-          "value": "478da284caf44b896bdb536ce25e980e21d0744d"
+          "value": "d2a6fa0e506340a6873879e97cfee72f23efda96"
         },
         {
           "name": "sbom:source-state",
@@ -10550,7 +10708,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:503ae09d-5ae6-46ec-9562-84c6ffda6793",
+  "serialNumber": "urn:uuid:2bf71b21-e591-4f3a-87b9-e0c813adf6f1",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",

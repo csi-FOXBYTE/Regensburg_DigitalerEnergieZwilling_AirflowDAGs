@@ -1,3 +1,4 @@
+import gzip
 import json
 import os
 import sys
@@ -12,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from s3_fake import FakeS3Client
 from pipeline import config, manifest, publication
-from pipeline.tasks import upload
+from pipeline.tasks import gzip_outputs, upload
 
 
 TILES = "det-rg-main"
@@ -132,6 +133,18 @@ class PublicationTest(unittest.TestCase):
             self.assertEqual(status["error_type"], "ConnectionError")
             self.assertNotIn("error", status)
 
+    def test_multipart_promotion_supplies_gzip_metadata(self):
+        plan = self._plans()[1]
+        args = {"ContentEncoding": "gzip", "ContentType": "application/json"}
+        tile = plan.objects["tileset.json"]
+        plan.objects[tile.key] = publication.PlannedObject(tile.key, tile.path, tile.size, args)
+        client = mock.Mock()
+        with mock.patch.object(publication, "_MAX_COPY_OBJECT_BYTES", 0):
+            publication.promote(client, plan, workers=1)
+        client.copy.assert_any_call(
+            {"Bucket": TILES, "Key": plan.staging_key(tile.key)}, TILES, tile.key, ExtraArgs=args
+        )
+
     def test_incomplete_staging_is_not_promoted(self):
         self.client.drop_upload_suffix = "tiles/1.b3dm"
 
@@ -177,6 +190,10 @@ class PublicationTest(unittest.TestCase):
         (self.root / "empty").mkdir()
         with self.assertRaisesRegex(publication.PublicationError, "No output files"):
             publication.build_plan(GML, JOB_ID, [self.root / "empty"])
+        with self.assertRaisesRegex(publication.PublicationError, "Missing gzip output"):
+            publication.build_plan(
+                GML, JOB_ID, [self.root / "gml_out"], gzip_root=self.root / publication.GZIP_DIR
+            )
 
     def test_stale_staging_of_aborted_runs_is_pruned(self):
         self.client.objects[TILES][".det-publication/staging/crashed/x.b3dm"] = {
@@ -202,7 +219,7 @@ class PublishOutputsTaskTest(unittest.TestCase):
         {"bucket_param": "gml_output_bucket", "directories": ["gml_out"]},
         {
             "bucket_param": "tiles_output_bucket",
-            "directories": ["3d_tiles"],
+            "directories": ["3d_tiles", "address_db"],
             "entry_keys": ["tileset.json"],
         },
     ]
@@ -215,7 +232,8 @@ class PublishOutputsTaskTest(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
         self.job_dir = Path(config.get_job_dir(RUN_ID))
-        _write(self.job_dir / "3d_tiles", {"tileset.json": b"root"})
+        _write(self.job_dir / "3d_tiles", {"tileset.json": b"root", "nested/tile.glb": b"glTF"})
+        _write(self.job_dir / "address_db", {"det-rg-addresses.sqlite": b"SQLite format 3\0"})
         _write(self.job_dir / "gml_out", {"a.gml": b"a"})
         manifest.create_manifest(
             str(self.job_dir), JOB_ID, RUN_ID, "digital_twin_pipeline", {}, ["publish_outputs"]
@@ -242,6 +260,12 @@ class PublishOutputsTaskTest(unittest.TestCase):
         return data["steps"]["publish_outputs"]
 
     def test_publishes_all_outputs(self):
+        directories = ["gml_out", "3d_tiles", "address_db"]
+        gzip_outputs._gzip_outputs_callable(directories, RUN_ID, "gzip_outputs")
+        # A retry starts from raw files and excludes outputs since removed.
+        _write(self.job_dir / "3d_tiles", {"tileset.json": b"updated root"})
+        _write(self.job_dir / publication.GZIP_DIR / "3d_tiles", {"old.glb": b"stale"})
+        gzip_outputs._gzip_outputs_callable(directories, RUN_ID, "gzip_outputs")
         client, get_s3_hook = self._run({
             "bucket": INPUT,
             "tiles_output_bucket": TILES,
@@ -249,8 +273,17 @@ class PublishOutputsTaskTest(unittest.TestCase):
         })
 
         get_s3_hook.assert_called_once_with("det_rg_s3")
-        self.assertEqual(client.live(TILES), {"tileset.json": b"root"})
-        self.assertEqual(client.live(GML), {"a.gml": b"a"})
+        expected = {
+            TILES: {"tileset.json": b"updated root", "nested/tile.glb": b"glTF",
+                    "det-rg-addresses.sqlite": b"SQLite format 3\0"},
+            GML: {"a.gml": b"a"},
+        }
+        for bucket, files in expected.items():
+            published = client.live(bucket)
+            self.assertEqual(set(published), set(files))
+            for key, raw in files.items():
+                self.assertEqual(gzip.decompress(published[key]), raw)
+                self.assertEqual(client.objects[bucket][key]["args"]["ContentEncoding"], "gzip")
         self.assertEqual(self._step()["status"], "success")
 
     def test_rejects_non_allowlisted_bucket_before_s3_access(self):

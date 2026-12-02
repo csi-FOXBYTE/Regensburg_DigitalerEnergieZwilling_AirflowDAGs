@@ -19,7 +19,7 @@ CONVERTER_TASKS = {
         "generate_tiles",
         "convert_cityjson_to_citygml",
     },
-    terrain_dag.dag_id: {"inspect_sources", "build_vrt", "generate_terrain"},
+    terrain_dag.dag_id: {"inspect_sources", "build_vrt"},
 }
 
 

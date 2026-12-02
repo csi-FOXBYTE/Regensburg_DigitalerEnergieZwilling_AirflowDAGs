@@ -39,6 +39,7 @@ def _publish_terrain_callable(params, run_id, task_id, aws_conn_id):
             include=_is_terrain_object,
             extra_args_for=_extra_args,
             label="terrain_output_bucket",
+            gzip_root=job_dir / publication.GZIP_DIR,
         )
         client = get_s3_hook(aws_conn_id).get_conn()
         summary = publication.publish(

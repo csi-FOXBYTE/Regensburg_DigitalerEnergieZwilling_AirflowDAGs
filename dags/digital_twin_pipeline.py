@@ -9,6 +9,8 @@ from pipeline.tasks.convert_citygml_to_cityjson import make_convert_citygml_to_c
 from pipeline.tasks.enrich_cityjson import make_enrich_cityjson_task
 from pipeline.tasks.convert_cityjson_to_3dtiles import make_convert_cityjson_to_3dtiles_task
 from pipeline.tasks.convert_cityjson_to_citygml import make_convert_cityjson_to_citygml_task
+from pipeline.publication import GZIP_DIR
+from pipeline.tasks.gzip_outputs import make_gzip_outputs_task
 from pipeline.tasks.upload import make_publish_outputs_task
 from pipeline.tasks.cleanup import make_cleanup_task
 from pipeline.config import S3_CONN_ID, get_job_dir
@@ -16,7 +18,7 @@ from pipeline import manifest as mf
 
 DAG_ID = "digital_twin_pipeline"
 
-DIRS = ["zip", "gml_in", "json", "enriched_json", "gml_out", "3d_tiles", "gpkg", "address_db"]
+DIRS = ["zip", "gml_in", "json", "enriched_json", "gml_out", "3d_tiles", "gpkg", "address_db", GZIP_DIR]
 
 STEP_NAMES = [
     "preparation",
@@ -27,6 +29,7 @@ STEP_NAMES = [
     "enrich_cityjson",
     "generate_tiles",
     "convert_cityjson_to_citygml",
+    "gzip_outputs",
     "publish_outputs",
     "cleanup",
     "finalize_manifest",
@@ -109,17 +112,21 @@ with DAG(
     json_to_gml_task = make_convert_cityjson_to_citygml_task("enriched_json", "gml_out")
     # CityGML and 3D Tiles are staged and verified together; the tiles bucket
     # is promoted last so tileset.json switches only after everything else.
+    outputs = [
+        {"bucket_param": "gml_output_bucket", "directories": ["gml_out"]},
+        {
+            "bucket_param": "tiles_output_bucket",
+            "directories": ["3d_tiles", "address_db"],
+            "required_keys": ["det-rg-addresses.sqlite"],
+            "entry_keys": ["tileset.json"],
+        },
+    ]
+    gzip_task = make_gzip_outputs_task(
+        [directory for output in outputs for directory in output["directories"]]
+    )
     publish_task = make_publish_outputs_task(
         "publish_outputs",
-        [
-            {"bucket_param": "gml_output_bucket", "directories": ["gml_out"]},
-            {
-                "bucket_param": "tiles_output_bucket",
-                "directories": ["3d_tiles", "address_db"],
-                "required_keys": ["det-rg-addresses.sqlite"],
-                "entry_keys": ["tileset.json"],
-            },
-        ],
+        outputs,
         S3_CONN_ID,
         exclusive_bucket_params=("bucket",),
     )
@@ -133,5 +140,5 @@ with DAG(
     preparation_task >> [download_task, download_gpkg_task]
     download_task >> extract_task >> gml_to_json_task >> enrich_task
     download_gpkg_task >> enrich_task
-    enrich_task >> [json_to_3d_task, json_to_gml_task] >> publish_task
+    enrich_task >> [json_to_3d_task, json_to_gml_task] >> gzip_task >> publish_task
     publish_task >> cleanup_task >> finalize_task
