@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from s3_fake import FakeS3Client
 
 from pipeline import config, manifest
-from pipeline.tasks import cleanup, terrain_processing, terrain_publish
+from pipeline.tasks import cleanup, gzip_outputs, terrain_processing, terrain_publish
 from pipeline.tasks.terrain_sources import EXPECTED_SOURCE_COUNT, parse_metalink
 from pipeline.terrain_validation import (
     ATTRIBUTION,
@@ -31,6 +31,8 @@ class TerrainPipelineTest(unittest.TestCase):
         task = terrain_dag.get_task("publish_terrain")
 
         self.assertEqual(task.op_kwargs["aws_conn_id"], "det_rg_s3")
+        self.assertEqual(task.upstream_task_ids, {"gzip_outputs"})
+        self.assertEqual(terrain_dag.get_task("gzip_outputs").upstream_task_ids, {"validate_terrain"})
 
     def test_project_metalink_deduplicates_repeated_urls(self):
         path = Path(__file__).resolve().parents[1] / "dags" / "dgm1.meta4"
@@ -143,6 +145,7 @@ class TerrainPipelineTest(unittest.TestCase):
                     ) as get_s3_hook,
                     mock.patch.object(terrain_publish, "DGM1_UPLOAD_WORKERS", 1),
                 ):
+                    gzip_outputs._gzip_outputs_callable(["terrain"], run_id, "gzip_outputs")
                     terrain_publish._publish_terrain_callable(
                         {"terrain_output_bucket": "det-rg-terrain"},
                         run_id,
@@ -157,9 +160,14 @@ class TerrainPipelineTest(unittest.TestCase):
             self.assertEqual(copies, ["0/0/0.terrain", "layer.json"])
             tile = client.objects["det-rg-terrain"]["0/0/0.terrain"]["args"]
             self.assertEqual(tile["ContentType"], "application/vnd.quantized-mesh")
-            self.assertNotIn("ContentEncoding", tile)
+            self.assertEqual(tile["ContentEncoding"], "gzip")
+            bodies = client.live("det-rg-terrain")
+            self.assertEqual(gzip.decompress(bodies["0/0/0.terrain"]), _quantized_mesh_tile())
+            self.assertEqual(json.loads(gzip.decompress(bodies["layer.json"]))["format"], "quantized-mesh-1.0")
             layer = client.objects["det-rg-terrain"]["layer.json"]["args"]
             self.assertEqual(layer["CacheControl"], "no-cache")
+            self.assertEqual(layer["ContentType"], "application/json")
+            self.assertEqual(layer["ContentEncoding"], "gzip")
             get_s3_hook.assert_called_once_with("det_rg_s3")
 
     def test_normalization_streams_gzip_and_fixes_ctb_metadata(self):

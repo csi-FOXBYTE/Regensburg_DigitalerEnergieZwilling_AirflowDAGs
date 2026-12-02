@@ -20,6 +20,7 @@ ARTIFACT_DIRS = [
     "dgm1_vrt",
     "terrain",
     "terrain_validation",
+    "gzip_outputs",
 ]
 
 

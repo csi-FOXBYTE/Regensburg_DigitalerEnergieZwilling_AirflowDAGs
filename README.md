@@ -77,9 +77,10 @@ Processes a CityGML ZIP from S3 through the full pipeline and uploads results ba
 2. From `enrich` (parallel):
    - `json_to_3dtiles`
    - `json_to_citygml`
-3. `publish_outputs` (after both conversions) stages, verifies, and then
-   publishes the 3D Tiles, address database, and CityGML together
-4. `cleanup` (runs after publication)
+3. `gzip_outputs` encodes the 3D Tiles, address database, and CityGML after both conversions.
+4. `publish_outputs` stages, verifies, and publishes them with their original keys and
+   `Content-Encoding: gzip` so browsers decode them automatically.
+5. `cleanup` runs after publication.
 
 **Trigger parameters:**
 
@@ -136,7 +137,8 @@ The full-only pipeline:
 6. Validates zoom coverage, representative low/middle/high tiles, Quantized
    Mesh structure, normal extensions, and the local HTTP loading contract used
    by `CesiumTerrainProvider.fromUrl(...)`.
-7. Stages every terrain tile and `layer.json` in the output bucket, verifies
+7. Gzip-encodes each validated tile and `layer.json` under its original filename.
+8. Stages the encoded files with `Content-Encoding: gzip` in the output bucket, verifies
    the staged set, copies the tiles into place, switches `layer.json` last,
    and then deletes stale objects.
 

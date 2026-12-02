@@ -227,6 +227,14 @@ rerun the DAG to complete the replacement. Staging data left by an aborted
 worker is removed by the next successful publication. Each DAG publishes from
 one run at a time (`max_active_runs=1`).
 
+Both DAGs run `gzip_outputs` before publication. This task writes compressed
+copies to the run workspace and keeps the original files available for validation
+and retries. Allow workspace space for the encoded output as well. Published
+tiles, metadata JSON, CityGML, and the SQLite address database retain their
+original S3 keys and media types and carry `Content-Encoding: gzip`. Browsers
+decode these responses automatically. A byte-for-byte S3 download or bucket ZIP
+export contains the stored gzip bytes. The publication status document is plain JSON.
+
 The bucket temporarily needs room for a second copy of the output. The
 `det_rg_s3` credentials need list, read, write, and delete access to the
 output buckets.
